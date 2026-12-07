@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from van import Van
 
 DATA_DIR = Path(__file__).parent / "data"
 MS_TO_MPH = 2.23694
@@ -39,18 +40,26 @@ if __name__ == "__main__":
             )
         vehicles.append({"type": "car", **car})
     for van in vans:
-        veh_type = "van"
-        van["Plate"] = str(van["Plate"]).upper()
-        if not all(char.isalnum() for char in van["Plate"]):
-            raise ValueError(f"Plate is non-alphanumeric: {van['Plate']}")
-        if len(van["Plate"]) != 7:
-            raise ValueError(f"Van Plate is not 7-digits long: {van['Plate']}")
-        x_section = van["Cross Section"]
-        if not (2.5 <= x_section <= 4.0):
-            raise ValueError(
-                f"X-section outside acceptable range (2.5 <= {x_section}! <= 4.0)"
-            )
-        vehicles.append({"type": "van", **van})
+        new_van = Van(
+            van["Plate"], van["RRP"], van["Engine Power"], 
+            van["Drag Coefficient"], van["Cross Section"], van["Manufacture Date"]
+        )
+        new_van.__post_init__()
+        vehicles.append(new_van)
+
+        
+        # veh_type = "van"
+        # van["Plate"] = str(van["Plate"]).upper()
+        # if not all(char.isalnum() for char in van["Plate"]):
+        #     raise ValueError(f"Plate is non-alphanumeric: {van['Plate']}")
+        # if len(van["Plate"]) != 7:
+        #     raise ValueError(f"Van Plate is not 7-digits long: {van['Plate']}")
+        # x_section = van["Cross Section"]
+        # if not (2.5 <= x_section <= 4.0):
+        #     raise ValueError(
+        #         f"X-section outside acceptable range (2.5 <= {x_section}! <= 4.0)"
+        #     )
+        # vehicles.append({"type": "van", **van})
     for hgv in hgvs:
         veh_type = "hgv"
         hgv["Plate"] = str(hgv["Plate"]).upper()
